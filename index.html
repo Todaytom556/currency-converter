@@ -9,20 +9,21 @@
 <link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:#eee;font-family:system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:auto;padding:12px 16px;gap:10px}
+body{background:#000;color:#eee;font-family:system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:auto;padding:12px 16px;gap:10px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 header{display:flex;align-items:center;gap:8px}
 header div{flex:1}h1{font-size:1.5rem}
 #status{color:#1fbf3a}#status.old{color:#fca10c}
 header button{font-size:1.6rem;color:#fdd98f;padding:6px 10px}
-#rows{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:120px}
-.row{display:flex;gap:12px;flex-shrink:0}
+#rows{flex:1;overflow-y:auto;display:flex;flex-direction:column;min-height:120px}
+.row{display:flex;flex-shrink:0;margin-bottom:10px}
+.row .cur{margin-right:12px}
 .row button{background:#333;border-radius:20px;height:58px;font-size:1.5rem}
 .cur{width:120px;flex-shrink:0}
 .val{flex:1;min-width:0;text-align:right;padding:0 18px;overflow:hidden;white-space:nowrap}
 .row .val.on{background:#403623;color:#fdd98f}
 #pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-#pad button{background:#333;border-radius:99px;height:clamp(44px,8.5dvh,72px);font-size:1.7rem}
+#pad button{background:#333;border-radius:99px;height:clamp(44px,8.5vh,72px);height:clamp(44px,8.5dvh,72px);font-size:1.7rem}
 #pad .top{background:#a5a5a5;color:#000}#pad .op{background:#fca10c;color:#fff}#pad .wide{grid-column:span 2}
 dialog{background:#161616;color:#eee;border:0;border-radius:20px;width:min(440px,94vw);max-height:85dvh;margin:auto;padding:16px}
 dialog[open]{display:flex;flex-direction:column;gap:10px}
@@ -51,8 +52,9 @@ a{color:#fdd98f}
 </dialog>
 <dialog id="info">
   <h2>Rate source</h2>
-  <p><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
-  <p>Mid-market reference rates, updated once a day. Banks and bureaus charge a different rate.</p>
+  <p>Live: <a href="https://www.coinbase.com" target="_blank" rel="noopener">Coinbase exchange rates</a></p>
+  <p>Backup: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a> (daily)</p>
+  <p>Mid-market reference rates. Banks and bureaus charge a different rate.</p>
   <p id="stamp"></p>
   <button class="act" data-close>Close</button>
 </dialog>

@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+// The web app at the repository root is the single copy of the UI.
+def webDir = layout.buildDirectory.dir('webassets')
+tasks.register('copyWeb', Copy) {
+    from(rootProject.file('..')) { include 'index.html', 'app.js', 'manifest.webmanifest', 'icon.svg' }
+    into webDir
+}
+
+android {
+    namespace 'io.github.todaytom556.currencyconverter'
+    compileSdk 35
+    defaultConfig {
+        applicationId namespace
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        personal {
+            def ks = System.getenv('KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'converter'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig System.getenv('KEYSTORE') ? signingConfigs.personal : signingConfigs.debug }
+    }
+    sourceSets.main.assets.srcDirs = [webDir]
+    lint { warningsAsErrors false; abortOnError true }
+}
+tasks.configureEach { if (it.name ==~ /(merge.*Assets|.*[Ll]int.*)/) dependsOn 'copyWeb' }
